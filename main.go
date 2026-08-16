@@ -56,9 +56,10 @@ func main() {
 	printDiff(lines, *unified)
 }
 
-// norm 用于同时忽略大小写与行尾空白的比较。
+// norm 用于同时忽略大小写与行首尾空白的比较。
+// 前后空白都剥掉，否则 "  Hello  " 和 "hello" 会被判成不同。
 func norm(s string) string {
-	return strings.ToLower(strings.TrimRight(s, " \t"))
+	return strings.ToLower(strings.Trim(s, " \t"))
 }
 
 func splitLines(s string) []string {
@@ -141,4 +142,3 @@ func printDiff(lines []DiffLine, unified bool) {
 		}
 	}
 }
-

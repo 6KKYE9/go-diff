@@ -176,4 +176,3 @@ func TestReadLinesLong(t *testing.T) {
 		t.Fatalf("长行切分异常: %d 行, 第一行长 %d", len(got), len(got[0]))
 	}
 }
-
